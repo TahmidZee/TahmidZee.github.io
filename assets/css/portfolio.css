@@ -244,6 +244,26 @@ figure {
 .home-section h2 {
   margin-top: 0;
 }
+.home-research-list {
+  margin: 0;
+  max-width: 80ch;
+}
+.home-research-list > div + div {
+  margin-top: 0.95rem;
+}
+.home-research-list dt {
+  font-weight: 650;
+}
+.home-research-list dd {
+  margin: 0.2rem 0 0;
+}
+.research-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin-block: 1rem 1.75rem;
+  font-size: 0.9375rem;
+}
 .section-heading {
   display: flex;
   justify-content: space-between;

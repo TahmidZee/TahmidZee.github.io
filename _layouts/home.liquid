@@ -31,12 +31,43 @@ layout: default
   </section>
 
   <section class="home-section" aria-labelledby="research-heading">
-    <h2 id="research-heading">Research</h2>
-    <p>
-      I’m working on two questions: how to locate multiple users in 3D when they share a pilot or transmit with different timing and frequency
-      offsets, and how to recognize modulation across bursts when the receiver does not know the signal-to-noise ratio.
-    </p>
-    <a href="{{ '/research/' | relative_url }}">Current research</a>
+    <div class="section-heading">
+      <h2 id="research-heading">Research</h2>
+      <a href="{{ '/research/' | relative_url }}">Research overview</a>
+    </div>
+    <dl class="home-research-list">
+      <div>
+        <dt>
+          <a href="{{ '/research/#learning-enabled-wireless-sensing-and-localization' | relative_url }}"
+            >Near-field localization &amp; intelligent surfaces</a
+          >
+        </dt>
+        <dd>
+          When users transmit the same pilot, a strong signal can hide a weaker one. I developed RSSE to recover their 3D positions by searching the
+          residual after cancellation. It recovered the complete user set in 93.9% of 20,000 simulated scenes, versus 67.8% for Group-FISTA. I’m now
+          studying uplinks with independent user clocks and multipath.
+        </dd>
+      </div>
+      <div>
+        <dt>
+          <a href="{{ '/research/#signal-processing-and-machine-learning-for-communications' | relative_url }}"
+            >Adaptive receivers &amp; modulation recognition</a
+          >
+        </dt>
+        <dd>
+          I design classifiers that use channel quality to interpret noisy I/Q samples. With the true signal-to-noise ratio (SNR) supplied, BR-FiLM
+          raised low-SNR accuracy from 37.12% to 46.44% on RadioML 2016.10a. My streaming receiver estimates SNR across bursts and scales its
+          corrections according to the uncertainty of that estimate.
+        </dd>
+      </div>
+      <div>
+        <dt><a href="{{ '/research/#trustworthy-connected-systems' | relative_url }}">Vehicular communications &amp; reliability</a></dt>
+        <dd>
+          I study how vehicles share radio resources and how to detect abnormal network behavior. In our ITEC study, calibrating anomaly thresholds by
+          network slice and weather detected roughly two to four times as many anomalies in synthetic stress tests at a 1% false-positive rate.
+        </dd>
+      </div>
+    </dl>
   </section>
 
   <section class="home-section" aria-labelledby="news-heading">

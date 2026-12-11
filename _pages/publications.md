@@ -18,6 +18,18 @@ nav_order: 2
 {% bibliography --query @*[status=accepted] %}
 </div>
 
+## Manuscripts under review
+
+<div class="publications">
+{% bibliography --query @*[status=under_review] --group_by none %}
+</div>
+
+## Manuscripts in preparation
+
+<div class="publications">
+{% bibliography --query @*[status=in_preparation] --group_by none %}
+</div>
+
 ## Preprints
 
 <div class="publications">

@@ -1,15 +1,15 @@
 ---
 layout: default
 ---
-{% assign resume_url = '/assets/rendercv/rendercv_output/Tahmid_Zaman_Tahi_CV.pdf' | relative_url %}
+{% assign resume_url = site.data.socials.cv_pdf | relative_url %}
 <div class="portfolio-home">
   <section class="profile-intro" aria-labelledby="hero-title">
     <div>
       <h1 id="hero-title">Tahmid Zaman Tahi</h1>
       <p class="profile-role">PhD researcher · Virginia Commonwealth University</p>
       <p>
-        Advised by Dr. Yanxiao Zhao, I study machine learning for wireless communications and sensing, with a focus on intelligent surfaces,
-        localization, and modulation recognition.
+        I combine statistical signal processing and machine learning to build wireless receivers that can locate users and recognize modulation from
+        noisy signals. My PhD advisor is Dr. Yanxiao Zhao.
       </p>
       <p class="availability">I’m seeking PhD research internships in wireless communications, sensing, and machine learning.</p>
       <nav class="profile-links" aria-label="Contact and professional profiles">
@@ -33,11 +33,10 @@ layout: default
   <section class="home-section" aria-labelledby="research-heading">
     <h2 id="research-heading">Research</h2>
     <p>
-      My work combines physical-layer models with learned methods: estimating wireless channels and source locations, recognizing modulation from I/Q
-      signals, and monitoring the reliability of connected-vehicle systems. I’m interested in how channel conditions and array geometry can guide the
-      design of these methods.
+      I’m working on two questions: how to locate multiple users in 3D when they share a pilot or transmit with different timing and frequency
+      offsets, and how to recognize modulation across bursts when the receiver does not know the signal-to-noise ratio.
     </p>
-    <a href="{{ '/research/' | relative_url }}">Research overview</a>
+    <a href="{{ '/research/' | relative_url }}">Current research</a>
   </section>
 
   <section class="home-section" aria-labelledby="news-heading">
@@ -85,15 +84,17 @@ layout: default
       <div>
         <dt>Signal processing &amp; sensing</dt>
         <dd>
-          Complex I/Q processing, covariance estimation, MUSIC and MVDR, angle/range estimation, near-field propagation, and modulation recognition.
+          Complex I/Q processing, covariance estimation, MUSIC and MVDR, 3D near-field localization, timing and carrier-frequency offset estimation,
+          Kalman filtering, and modulation recognition.
         </dd>
       </div>
       <div>
         <dt>Machine learning &amp; simulation</dt>
-        <dd>
-          PyTorch, TensorFlow, CNNs, LSTMs, transformers, conditional networks, and reinforcement learning; Python, MATLAB/Simulink, NumPy, SciPy, C,
-          and Linux.
-        </dd>
+        <dd>PyTorch, TensorFlow/Keras, transformers, NVIDIA Sionna, MATLAB/Simulink, NumPy, SciPy, and scikit-learn.</dd>
+      </div>
+      <div>
+        <dt>Programming &amp; compute</dt>
+        <dd>Python, MATLAB, C, Bash, Linux, Git, CUDA, Slurm, Ray, and Optuna.</dd>
       </div>
       <div>
         <dt>Networking &amp; systems</dt>
@@ -108,7 +109,7 @@ layout: default
       <li>
         <span>2025–present</span>
         <div>
-          <strong>PhD, Electrical and Computer Engineering</strong> · Virginia Commonwealth University<br>
+          <strong>PhD, Electrical Engineering</strong> · Virginia Commonwealth University<br>
           Graduate Research Assistant, advised by Dr. Yanxiao Zhao.
         </div>
       </li>

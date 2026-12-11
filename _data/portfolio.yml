@@ -1,4 +1,22 @@
 featured_projects:
+  - eyebrow: IEEE ICC 2027 · Under review
+    title: Collision-Aware Near-Field Localization (RSSE)
+    description: Counts and locates users in 3D from overlapping pilot signals by combining residual search, learned user counting, and waveform consistency.
+    tags: [Grant-free access, Pilot collisions, Near-field RIS]
+    url: /projects/rsse/
+
+  - eyebrow: Ongoing PhD research
+    title: Asynchronous Near-Field RIS Localization
+    description: Estimates 3D user positions, timing offsets, and carrier-frequency offsets from asynchronous uplinks in multipath.
+    tags: [Waveform modeling, Synchronization, Coded RIS measurements]
+    url: /projects/asynchronous-ris-localization/
+
+  - eyebrow: Manuscript in preparation
+    title: Blind Streaming Modulation Recognition (DD-U-BR-FiLM)
+    description: Tracks channel quality across bursts and scales feature adjustments by how certain the receiver is of its SNR estimate.
+    tags: [Modulation recognition, Kalman filtering, Uncertainty-aware conditioning]
+    url: /projects/dd-u-br-film/
+
   - eyebrow: MILCOM 2026 · Accepted paper
     title: BR-FiLM
     description: Channel-quality conditioning for modulation recognition, with bounded residual updates that preserve the I/Q feature path.
@@ -23,6 +41,7 @@ featured_projects:
     tags: [C-V2X, HARQ, Unsupervised learning]
     url: /projects/cv2x-systems/
 
+earlier_projects:
   - eyebrow: Engineering prototype
     title: Smart Home HVAC Control
     description: Arduino sensing and ThingSpeak control logic for monitoring indoor conditions and computing equipment states.

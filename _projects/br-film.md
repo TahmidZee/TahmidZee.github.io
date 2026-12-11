@@ -49,4 +49,6 @@ These are the results reported in the [paper](https://arxiv.org/abs/2608.18395),
 
 BR-FiLMNet uses channel-quality information through an SNR input; it is not an SNR-blind classifier. This distinguishes it from the SNR-prediction approach explored in [DiT-AMC]({{ '/projects/dit-amc/' | relative_url }}).
 
+The [DD-U-BR-FiLM follow-up]({{ '/projects/dd-u-br-film/' | relative_url }}) studies how to estimate and track SNR in a stream of bursts when the true SNR is unavailable.
+
 This is joint work with Syed Samiul Alam, Haolin Tang, Yanxiao Zhao, Jun Huang, and Min Song.

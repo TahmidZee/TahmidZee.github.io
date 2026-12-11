@@ -26,7 +26,9 @@
     {%- endfor -%}
   </p>
   <p class="periodical">
-    {% if entry.booktitle -%}
+    {% if entry.status == 'in_preparation' -%}
+      <span class="paper-status">Manuscript in preparation</span>
+    {%- elsif entry.booktitle -%}
       {{- entry.booktitle -}}
     {%- elsif entry.journal -%}
       {{- entry.journal -}}
@@ -34,12 +36,17 @@
       {{- entry.institution }} · Undergraduate thesis
     {%- endif %}
     {% capture entry_year %}{{ entry.year }}{% endcapture %}
-    {% unless entry.journal contains entry_year or entry.booktitle contains entry_year %} · {{ entry.year }}{% endunless %}
+    {% unless entry.status == 'in_preparation' or entry.journal contains entry_year or entry.booktitle contains entry_year %}
+      · {{ entry.year -}}
+    {%- endunless %}
     {% if entry.status == 'accepted' %}
       · <span class="paper-status">Accepted</span>
     {%- endif %}
     {% if entry.status == 'preprint' %}
       · <span class="paper-status">Preprint</span>
+    {%- endif %}
+    {% if entry.status == 'under_review' %}
+      · <span class="paper-status">Under review</span>
     {%- endif %}
   </p>
   {% if entry.summary %}

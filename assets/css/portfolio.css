@@ -257,12 +257,24 @@ figure {
 .home-research-list dd {
   margin: 0.2rem 0 0;
 }
-.research-contents {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1.25rem;
+.research-index {
   margin-block: 1rem 1.75rem;
+  padding-block: 0.65rem;
+  border-block: 1px solid var(--portfolio-line);
   font-size: 0.9375rem;
+}
+.research-index summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.research-index ul {
+  padding-inline-start: 1.3rem;
+}
+.research-index nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.75rem 1.25rem;
+  margin-block: 0.75rem 0;
 }
 .section-heading {
   display: flex;
@@ -536,6 +548,15 @@ figure {
   display: block;
   height: auto;
   width: 100%;
+}
+.paper-figure-compact {
+  max-width: 35rem;
+}
+.paper-figure img {
+  background: white;
+}
+.paper-figure figcaption a {
+  white-space: nowrap;
 }
 .project-figure svg text {
   fill: var(--portfolio-ink);

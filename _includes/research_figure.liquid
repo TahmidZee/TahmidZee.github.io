@@ -1,0 +1,15 @@
+{% assign figure_url = include.file | prepend: '/assets/figures/research/' | relative_url %}
+<figure class="project-figure paper-figure{% if include.compact %} paper-figure-compact{% endif %}">
+  <img
+    src="{{ figure_url }}"
+    width="{{ include.width }}"
+    height="{{ include.height }}"
+    loading="lazy"
+    decoding="async"
+    alt="{{ include.alt | escape }}"
+  >
+  <figcaption>
+    {{ include.caption | escape }}
+    <a href="{{ figure_url }}" aria-label="View full size: {{ include.alt | escape }}">View full size</a>
+  </figcaption>
+</figure>

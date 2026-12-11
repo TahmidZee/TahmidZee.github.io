@@ -56,8 +56,9 @@ layout: default
         </dt>
         <dd>
           I design classifiers that use channel quality to interpret noisy I/Q samples. With the true signal-to-noise ratio (SNR) supplied, BR-FiLM
-          raised low-SNR accuracy from 37.12% to 46.44% on RadioML 2016.10a. My streaming receiver estimates SNR across bursts and scales its
-          corrections according to the uncertainty of that estimate.
+          raised low-SNR accuracy from 37.12% to 46.44% on RadioML 2016.10a. My streaming receiver,
+          <a href="{{ '/research/#fig-dd-u-br-film-receiver' | relative_url }}">DD-U-BR-FiLM</a>, tracks SNR across bursts with a Kalman filter and
+          makes smaller corrections to the classifier’s features when the estimate is uncertain.
         </dd>
       </div>
       <div>

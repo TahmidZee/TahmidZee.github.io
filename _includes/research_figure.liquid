@@ -1,5 +1,8 @@
 {% assign figure_url = include.file | prepend: '/assets/figures/research/' | relative_url %}
-<figure class="project-figure paper-figure{% if include.compact %} paper-figure-compact{% endif %}">
+<figure
+  id="fig-{{ include.file | remove: '.webp' | slugify }}"
+  class="project-figure paper-figure{% if include.compact %} paper-figure-compact{% endif %}"
+>
   <img
     src="{{ figure_url }}"
     width="{{ include.width }}"

@@ -147,11 +147,15 @@ The paper was accepted at IEEE MILCOM 2026. [Paper on arXiv](https://arxiv.org/a
 
 ### DD-U-BR-FiLM for blind streaming reception
 
-In the streaming follow-up, the receiver must infer channel quality from the waveform. A single burst can give an ambiguous SNR estimate because its amplitude statistics also depend on the modulation. Earlier bursts from the same link can help, but an estimate carried forward across a sudden blockage may already be stale.
+BR-FiLM takes the SNR of each burst as an input. In DD-U-BR-FiLM, the receiver has to estimate it. One burst can be ambiguous because its amplitude statistics depend on the modulation as well as the noise. Earlier bursts from the same link can help, but an estimate carried forward across a sudden blockage may already be stale.
 
 I built a receiver that estimates SNR under several possible modulation classes and combines those estimates using the classifier’s probabilities. A Kalman filter tracks the estimate and its uncertainty across bursts. As uncertainty grows, the receiver reduces the size of its feature corrections. The tracker carries three floating-point values, **12 bytes per active link**, between bursts.
 
-The timing of the update matters. The receiver needs an SNR estimate to condition the current classification, but the likely modulation class can itself improve that estimate. Early waveform features provide a blind check against the prediction from the preceding burst. If the discrepancy suggests a sudden blockage, the receiver can make a provisional adjustment for this burst. Once the classifier has produced its probabilities, the receiver combines the class-specific SNR estimates for propagation to the next burst. Disagreement among plausible classes contributes to the uncertainty instead of disappearing behind a single hard class decision.
+{% include research_figure.liquid file="dd-u-br-film-receiver.webp" width="1764" height="972"
+   alt="A burst feeds the classifier and a blind SNR estimator. A switch chooses the prior or a provisional estimate. After classification, a Kalman tracker stores the updated channel state for the next burst."
+   caption="DD-U-BR-FiLM draft, Fig. 2(a). Follow the top row for the current burst’s modulation decision. Then follow the green arrows down to the tracker: the class probabilities help update the SNR estimate that the next burst starts with." %}
+
+Before classification, the receiver compares a blind SNR estimate from the new burst with the prediction from previous bursts. If the two agree, it uses the prediction. If they differ enough to suggest a sudden change, it makes a provisional adjustment for the current burst. Only after classification does it commit an update to memory. It weights each class-specific SNR estimate by the probability of that modulation, so disagreement between plausible classes increases the uncertainty passed to the next burst.
 
 I also studied where in the radio front end the burst is sampled. An oversampled waveform before matched filtering can retain out-of-band noise that helps estimate SNR. A short symbol-rate burst after filtering does not provide the same evidence. The value of tracking past bursts therefore depends on what the front end has already discarded. The 12-byte figure counts persistent tracking state for one link. Model weights are shared across links.
 

@@ -9,7 +9,9 @@ This repository contains the source for [tahmidzee.github.io](https://tahmidzee.
 - `_projects/` — selected research project pages
 - `_news/` — dated announcements shown on the home page
 - `_posts/` — research notes and writing beyond research
-- `_data/cv.yml` — RenderCV source used for the web CV and downloadable PDF
+- `_layouts/home.liquid` — research summaries, technical skills, experience, and service
+- `assets/pdf/Tahmid_Zaman_Tahi_CV.pdf` — supplied résumé linked from the header, homepage, and `/cv/`
+- `assets/rendercv/rendercv_output/Tahmid_Zaman_Tahi_CV.pdf` — legacy public URL. Keep this copy identical to the supplied résumé. The older `_data/cv.yml` is not the source for the supplied PDF; running the RenderCV workflow can replace the legacy copy.
 
 ## Local preview
 

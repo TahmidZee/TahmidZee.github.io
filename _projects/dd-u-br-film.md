@@ -10,7 +10,9 @@ The original [BR-FiLM study]({{ '/projects/br-film/' | relative_url }}) supplied
 
 ## Approach
 
-The receiver estimates SNR from each I/Q burst and tracks it across bursts with a Kalman filter. When the estimate is uncertain, it makes smaller adjustments to the classifier’s features. The tracker keeps **12 bytes of persistent state per link**, excluding model parameters and intermediate activations.
+The receiver estimates SNR from each I/Q burst and tracks it across bursts with a Kalman filter. When the estimate is uncertain, it makes smaller adjustments to the classifier’s features. The tracker keeps **12 bytes of persistent state per link**, compared with **1.0–8.6 kB** for the GRU and transformer baselines. These figures exclude model parameters and intermediate activations.
+
+[See how the receiver updates its SNR estimate across bursts]({{ '/research/#fig-dd-u-br-film-receiver' | relative_url }}).
 
 ## Preliminary evaluation
 

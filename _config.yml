@@ -9,8 +9,8 @@ last_name: Tahi
 contact_note: >
   The best way to reach me is by email.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Research portfolio of Tahmid Zaman Tahi, a PhD student working on learning-enabled wireless systems,
-  signal processing, localization, and trustworthy connected vehicles.
+  Tahmid Zaman Tahi studies physics-guided machine learning for wireless sensing, localization,
+  and adaptive receivers at Virginia Commonwealth University.
 footer_text: >
   Built with al-folio and hosted on GitHub Pages.
 keywords: wireless communications, machine learning, signal processing, RIS localization, V2X, academic portfolio

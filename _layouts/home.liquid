@@ -8,8 +8,8 @@ layout: default
       <h1 id="hero-title">Tahmid Zaman Tahi</h1>
       <p class="profile-role">PhD researcher · Virginia Commonwealth University</p>
       <p>
-        I combine statistical signal processing and machine learning to build wireless receivers that can locate users and recognize modulation from
-        noisy signals. My PhD advisor is Dr. Yanxiao Zhao.
+        I combine physics-guided machine learning with statistical signal processing to build wireless receivers that locate users and recognize
+        modulation from noisy signals. My PhD advisor is Dr. Yanxiao Zhao.
       </p>
       <p class="availability">I’m seeking PhD research internships in wireless communications, sensing, and machine learning.</p>
       <nav class="profile-links" aria-label="Contact and professional profiles">
@@ -44,8 +44,8 @@ layout: default
         </dt>
         <dd>
           When users transmit the same pilot, a strong signal can hide a weaker one. I developed RSSE to recover their 3D positions by searching the
-          residual after cancellation. It recovered the complete user set in 93.9% of 20,000 simulated scenes, versus 67.8% for Group-FISTA. I’m now
-          studying uplinks with independent user clocks and multipath.
+          residual after cancellation. It recovered the complete user set in 93.9% of 20,000 simulated scenes with synchronized users, versus 67.8%
+          for Group-FISTA. I’m now studying uplinks with independent user clocks and multipath.
         </dd>
       </div>
       <div>
@@ -56,7 +56,7 @@ layout: default
         </dt>
         <dd>
           I design classifiers that use channel quality to interpret noisy I/Q samples. With the true signal-to-noise ratio (SNR) supplied, BR-FiLM
-          raised low-SNR accuracy from 37.12% to 46.44% on RadioML 2016.10a. My streaming receiver,
+          raised accuracy from 37.12% to 46.44% at SNRs of 0 dB and below on RadioML 2016.10a. My streaming receiver,
           <a href="{{ '/research/#fig-dd-u-br-film-receiver' | relative_url }}">DD-U-BR-FiLM</a>, tracks SNR across bursts with a Kalman filter and
           makes smaller corrections to the classifier’s features when the estimate is uncertain.
         </dd>
@@ -105,32 +105,41 @@ layout: default
   </section>
 
   <section class="home-section" aria-labelledby="skills-heading">
-    <h2 id="skills-heading">Technical Background</h2>
+    <h2 id="skills-heading">Technical Skills</h2>
     <dl class="expertise-list">
       <div>
         <dt>Wireless &amp; physical layer</dt>
         <dd>
-          MIMO, antenna arrays, beamforming, CSI estimation, RIS/IRS, NOMA/SIC, modulation and detection, link budgets, fading, and BER/SINR analysis.
+          5G/6G, OFDM, MIMO, antenna arrays, beamforming, RIS/IRS, NOMA/SIC, modulation and detection, channel modeling, CSI estimation, fading, link
+          budgets, and BER/SINR analysis.
         </dd>
       </div>
       <div>
         <dt>Signal processing &amp; sensing</dt>
         <dd>
-          Complex I/Q processing, covariance estimation, MUSIC and MVDR, 3D near-field localization, timing and carrier-frequency offset estimation,
-          Kalman filtering, and modulation recognition.
+          Array processing, covariance estimation, MUSIC and MVDR, 3D near-field localization, spectrum sensing, complex I/Q processing, modulation
+          recognition, Kalman filtering, and timing and carrier-frequency offset estimation for asynchronous links.
         </dd>
       </div>
       <div>
-        <dt>Machine learning &amp; simulation</dt>
-        <dd>PyTorch, TensorFlow/Keras, transformers, NVIDIA Sionna, MATLAB/Simulink, NumPy, SciPy, and scikit-learn.</dd>
+        <dt>Machine learning</dt>
+        <dd>Deep learning, transformers, deep reinforcement learning, PyTorch, TensorFlow/Keras, and scikit-learn.</dd>
       </div>
       <div>
-        <dt>Programming &amp; compute</dt>
-        <dd>Python, MATLAB, C, Bash, Linux, Git, CUDA, Slurm, Ray, and Optuna.</dd>
+        <dt>Simulation &amp; RF tools</dt>
+        <dd>NVIDIA Sionna, Sionna RT, Simulink, OpenAI Gym, and USRP software-defined radios.</dd>
+      </div>
+      <div>
+        <dt>Programming &amp; data analysis</dt>
+        <dd>Python, MATLAB, C, NumPy, SciPy, and Bash.</dd>
+      </div>
+      <div>
+        <dt>Research computing</dt>
+        <dd>Linux, Git, Slurm, Ray, Optuna, CUDA, and GPU profiling.</dd>
       </div>
       <div>
         <dt>Networking &amp; systems</dt>
-        <dd>C-V2X/NR-V2X, HARQ, resource allocation, network planning, IoT monitoring, Arduino, and ThingSpeak.</dd>
+        <dd>V2X (C-V2X and NR-V2X), radio resource management, HARQ, network planning, IoT monitoring, Arduino, and ThingSpeak.</dd>
       </div>
     </dl>
   </section>
@@ -142,29 +151,45 @@ layout: default
         <span>2025–present</span>
         <div>
           <strong>PhD, Electrical Engineering</strong> · Virginia Commonwealth University<br>
-          Graduate Research Assistant, advised by Dr. Yanxiao Zhao.
+          Graduate Research Assistant in Electrical and Computer Engineering. Expected graduation: December 2028.
         </div>
       </li>
       <li>
         <span>2023–2024</span>
         <div>
           <strong>MS, Electrical Engineering</strong> · The George Washington University<br>
-          Graduate Teaching Assistant in signals, systems, DSP, and engineering courses.
+          As a Graduate Teaching Assistant, I led recitations for Circuits, Signals, and Systems and supported courses including Digital Signal
+          Processing, working with about 60 students per semester.
         </div>
       </li>
       <li>
         <span>2021–2022</span>
         <div>
           <strong>Engineer, Network Infrastructure</strong> · ADN Telecom Limited<br>
-          Link budgets, network planning, and IoT-based network monitoring.
+          I prepared RF link budgets, evaluated SNR for enterprise links, and co-led deployment and acceptance testing of a power monitoring system at
+          41 universities in Bangladesh.
         </div>
       </li>
       <li>
         <span>2017–2021</span>
         <div>
-          <strong>BS, Electrical and Electronic Engineering</strong> · Islamic University of Technology<br>
+          <strong>BSc, Electrical and Electronic Engineering</strong> · Islamic University of Technology<br>
           Undergraduate thesis on C-V2X sidelink retransmission.
         </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="home-section" aria-labelledby="service-heading">
+    <h2 id="service-heading">Service &amp; Honors</h2>
+    <ul class="background-list">
+      <li>
+        <span>2026</span>
+        <div>Reviewer for IEEE MILCOM and IEEE AIoT.</div>
+      </li>
+      <li>
+        <span>2023</span>
+        <div>Graduate Fellowship Award, The George Washington University.</div>
       </li>
     </ul>
   </section>

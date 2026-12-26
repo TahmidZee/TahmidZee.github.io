@@ -6,5 +6,4 @@ repo_description_lines_max: 2
 github_repos:
   - TahmidZee/dit-amc
   - TahmidZee/ris-localization-mvdr
-  - TahmidZee/ris-localization-nearfield
   - TahmidZee/Integrating-ML-into-Path-Planning

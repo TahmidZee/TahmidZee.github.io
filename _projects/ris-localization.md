@@ -6,7 +6,7 @@ importance: 2
 category: wireless-ai
 ---
 
-[MVDR implementation](https://github.com/TahmidZee/ris-localization-mvdr) · [Near-field experiments](https://github.com/TahmidZee/ris-localization-nearfield)
+[MVDR implementation](https://github.com/TahmidZee/ris-localization-mvdr)
 
 ## Problem and approach
 
@@ -30,7 +30,7 @@ The neural model predicts covariance structure. MVDR then uses the array model t
 
 ## Implementation and evaluation
 
-The repositories contain simulation data generation, staged training, hyperparameter search, and GPU implementations of MUSIC/MVDR components. Evaluation examines angle and range estimates under changing source and signal conditions.
+The MVDR repository includes simulation data generation, staged training, hyperparameter search, and evaluation of angle and range estimates under changing source and signal conditions.
 
 The experiments focus on how measurement noise, covariance estimation, and source geometry affect the spatial spectrum and the recovered locations.
 

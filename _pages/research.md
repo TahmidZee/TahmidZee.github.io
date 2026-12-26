@@ -101,7 +101,7 @@ In a related implementation, I use learning one step earlier, when estimating sp
 
 To see why the covariance matters, consider scanning two candidate locations at nearly the same angle. In the near field, the steering vectors can still differ because their ranges produce different wavefront curvature. MVDR uses the covariance estimate to suppress interference while preserving the response for the location under test. A poor estimate can merge peaks or create extra ones. Blending the sample and learned matrices gives me a direct way to vary how much the search relies on the actual snapshots.
 
-The implementation exposes the intermediate spectrum and a two-dimensional peak detector. I can inspect whether a missed source disappeared in the covariance-to-spectrum step or whether two peaks survived but the detector merged them. That distinction is useful when varying the noise level, the number of sources, or their angular and range separation. [MVDR implementation](https://github.com/TahmidZee/ris-localization-mvdr) · [Near-field experiments](https://github.com/TahmidZee/ris-localization-nearfield)
+The implementation exposes the intermediate spectrum and a two-dimensional peak detector. I can inspect whether a missed source disappeared in the covariance-to-spectrum step or whether two peaks survived but the detector merged them. That distinction is useful when varying the noise level, the number of sources, or their angular and range separation. [MVDR implementation](https://github.com/TahmidZee/ris-localization-mvdr)
 
 <h3 id="ris-channel-estimation-and-phase-shifts"><span id="choosing-ris-phase-shifts-from-partial-channel-measurements">Choosing RIS phase shifts from partial channel measurements</span></h3>
 

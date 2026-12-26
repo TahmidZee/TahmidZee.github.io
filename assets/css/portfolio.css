@@ -49,12 +49,6 @@ body > .container[role="main"] {
   .site-header .navbar > .container {
     max-width: 1040px !important;
   }
-  .publications h2.bibliography {
-    color: var(--portfolio-muted) !important;
-    text-align: left !important;
-    margin: 1.1rem 0 0.25rem !important;
-    font-size: 1rem !important;
-  }
   .publications ol.bibliography > li {
     margin: 0 !important;
   }
@@ -312,12 +306,19 @@ figure {
 .news-list a:hover {
   color: var(--portfolio-accent);
 }
-.publications h2.bibliography {
-  font-size: 1.15rem;
-  color: var(--portfolio-muted);
-  border-top: 1px solid var(--portfolio-line);
-  padding-top: 1rem;
-  margin-top: 1.8rem;
+.publication-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.3rem;
+  border-block: 1px solid var(--portfolio-line);
+  padding-block: 0.75rem;
+  font-size: 0.9375rem;
+}
+.post h2 + .publications {
+  margin-top: 0;
+}
+.post h2 + .publications ol.bibliography > li:first-child {
+  padding-top: 0.25rem;
 }
 .publications ol.bibliography {
   list-style: none;
@@ -341,6 +342,7 @@ figure {
 }
 .paper-entry .title a {
   color: var(--portfolio-ink);
+  font-weight: inherit;
 }
 .paper-entry .title a:hover {
   color: var(--portfolio-accent);

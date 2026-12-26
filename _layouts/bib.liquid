@@ -36,9 +36,13 @@
       {{- entry.institution }} · Undergraduate thesis
     {%- endif %}
     {% capture entry_year %}{{ entry.year }}{% endcapture %}
-    {% unless entry.status == 'in_preparation' or entry.journal contains entry_year or entry.booktitle contains entry_year %}
+    {% unless entry.status == 'in_preparation' or entry.year == blank or entry.journal contains entry_year or entry.booktitle contains entry_year %}
       · {{ entry.year -}}
     {%- endunless %}
+    {% if page.url == '/publications/' %}
+      {% if entry.volume %} · Vol. {{ entry.volume }}{% endif %}
+      {% if entry.pages %} · pp. {{ entry.pages | replace: '--', '–' }}{% endif %}
+    {% endif %}
     {% if entry.status == 'accepted' %}
       · <span class="paper-status">Accepted</span>
     {%- endif %}
@@ -68,11 +72,17 @@
     {% if entry.pdf -%}
       <a href="{{ entry.pdf }}">PDF</a>
     {%- endif %}
+    {% if entry.doi and page.url == '/publications/' -%}
+      <a href="https://doi.org/{{ entry.doi }}">DOI</a>
+    {%- endif %}
     {% if entry.code -%}
       <a href="{{ entry.code }}">Code</a>
     {%- endif %}
     {% if entry.project -%}
       <a href="{{ entry.project | relative_url }}">Project</a>
+    {%- endif %}
+    {% if entry.research -%}
+      <a href="{{ entry.research | relative_url }}">Research overview</a>
     {%- endif %}
   </div>
 </article>

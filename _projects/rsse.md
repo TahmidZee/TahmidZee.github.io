@@ -6,6 +6,8 @@ description: Recovering 3D user sets from overlapping pilot signals with a recon
 
 **IEEE ICC 2027 · Under review**
 
+[Preprint on arXiv](https://arxiv.org/abs/2612.36076) · [PDF](https://arxiv.org/pdf/2612.36076)
+
 In grant-free uplinks, multiple users can choose the same pilot. Their signals then overlap, and a stronger user can hide a weaker one. Residual Source-Set Estimation (RSSE) estimates how many users are active and where they are in 3D without being given the user count or separating the users’ signals first.
 
 ## Approach

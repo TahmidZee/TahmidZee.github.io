@@ -20,6 +20,8 @@ My research at Virginia Commonwealth University starts with the measurements a w
         <li><a href="#estimating-angle-and-range-with-a-limited-number-of-active-elements">MUSIC and active element selection</a></li>
         <li><a href="#resolving-nearby-sources-with-a-hybrid-mvdr-receiver">Hybrid MVDR receiver</a></li>
         <li><a href="#ris-channel-estimation-and-phase-shifts">RIS phase shifts for NOMA</a></li>
+        <li><a href="#fluid-ris-thz-noma">Fluid RIS for THz NOMA</a></li>
+        <li><a href="#secure-ris-beam-selection">Secure RIS beam selection</a></li>
       </ul>
     </div>
     <div>
@@ -75,7 +77,7 @@ We evaluated RSSE on **20,000 simulated scenes with up to three synchronized use
 
 The residual-search experiment helps explain those results. Adding the second search raised weak-user candidate recall from 17.3% to 97.3% before learned ranking. Refining the strong user before cancellation then improved the accuracy of the final set. Counting accounts for much of the improvement. Giving the physics-only selector the learned total user count raised complete-set recovery from 73.3% to 92.2%. The full receiver reached 93.9% by also deciding which pilots and locations belong in the set. The training, model-selection, threshold-tuning, and test sets used separate base-station–RIS channel realizations. These results concern synchronized transmissions, a restriction that motivates the next study.
 
-The manuscript is under review at IEEE ICC 2027. [RSSE project]({{ '/projects/rsse/' | relative_url }})
+The manuscript is under review at IEEE ICC 2027. [Preprint on arXiv](https://arxiv.org/abs/2612.36076) · [PDF](https://arxiv.org/pdf/2612.36076) · [RSSE project]({{ '/projects/rsse/' | relative_url }})
 
 ### Joint localization and synchronization in multipath
 
@@ -121,6 +123,22 @@ This is why we trained against a communication objective as well as a reconstruc
 
 I evaluated how the training objective affected the link. We first emphasized channel reconstruction, then increased the weight given to the achievable sum rate. Across five simulation runs, this strategy increased mean sum rate by **32%** over fixed-weight training, from 9.67 to 12.79 bits/s/Hz. Energy efficiency improved by **37%**, from 1.79 to 2.46 Mbits/J. [ICCCN paper on IEEE Xplore](https://ieeexplore.ieee.org/document/11662608)
 
+<h3 id="fluid-ris-thz-noma">Updating a terahertz channel estimate after the surface moves</h3>
+
+On a fixed surface, the controller chooses how each element shifts the phase of a reflected wave. A fluid reconfigurable intelligent surface can also move its elements. That extra freedom creates a timing problem: by the time the surface reaches its new configuration, the channel estimate used to choose the movement describes the old one.
+
+In our work on terahertz (THz) links with non-orthogonal multiple access (NOMA), we ask whether the receiver needs a second round of pilots. We estimate the propagation paths from the original measurements, then use the new element positions to calculate how those paths combine after movement. A learned controller uses the updated channel to choose reflection phases for the users sharing the link.
+
+[Manuscript under review at IEEE ICC 2027]({{ '/publications/#alam2027thznoma' | relative_url }})
+
+<h3 id="secure-ris-beam-selection">Protecting RIS beam selection in smart cities</h3>
+
+An RIS can direct a stronger signal toward a user on a city street, but the same reflection can also improve reception at a nearby eavesdropper. A controller that monitors only the intended user’s data rate can miss a loss of confidentiality. We study this problem when a neural network selects a beam from pilot measurements at a small subset of surface elements.
+
+We examine how reliable that decision remains when some measurements are untrustworthy. Our defense changes how the receiver represents the pilots before selecting a beam. We evaluate the secrecy rate alongside the intended user’s rate, and measure how much the protection costs when the pilots are reliable.
+
+[Manuscript under review at IEEE Transactions on Cognitive Communications and Networking (TCCN)]({{ '/publications/#alamrisbeamsecurity' | relative_url }})
+
 <h2 id="signal-processing-and-machine-learning-for-communications"><span id="adaptive-receivers-and-modulation-recognition">Adaptive receivers and modulation recognition</span></h2>
 
 ### BR-FiLM with known channel quality
@@ -143,7 +161,7 @@ We compared the conditioned receiver with the same MCLDNN classifier without BR-
 
 What happens if the SNR has to come from the burst itself? With a blind quality estimator, overall accuracy reached **62.68%**, and low-SNR accuracy reached **37.94%**. Both were above the unconditioned baseline, but much of the known-SNR gain disappeared. That gap is the starting point for the streaming receiver below.
 
-The paper was accepted at IEEE MILCOM 2026. [Paper on arXiv](https://arxiv.org/abs/2608.18395) · [BR-FiLM project]({{ '/projects/br-film/' | relative_url }})
+Published in the proceedings of IEEE MILCOM 2026. [IEEE Xplore](https://ieeexplore.ieee.org/document/11820186/) · [arXiv](https://arxiv.org/abs/2608.18395) · [BR-FiLM project]({{ '/projects/br-film/' | relative_url }})
 
 ### DD-U-BR-FiLM for blind streaming reception
 

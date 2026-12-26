@@ -17,7 +17,7 @@ featured_projects:
     tags: [Modulation recognition, Kalman filtering, Uncertainty-aware conditioning]
     url: /projects/dd-u-br-film/
 
-  - eyebrow: MILCOM 2026 · Accepted paper
+  - eyebrow: IEEE MILCOM 2026 · Published
     title: BR-FiLM
     description: Channel-quality conditioning for modulation recognition, with bounded residual updates that preserve the I/Q feature path.
     tags: [Modulation recognition, FiLM, MCLDNN, RadioML 2016.10a]

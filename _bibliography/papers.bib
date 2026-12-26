@@ -5,7 +5,32 @@
   note = {Under review at IEEE ICC 2027},
   year = {2027},
   status = {under_review},
+  arxiv = {2612.36076},
+  html = {https://arxiv.org/abs/2612.36076},
+  pdf = {https://arxiv.org/pdf/2612.36076},
+  summary = {RSSE counts and locates users who share a pilot. Subtracting a strong user's estimated signal lets the receiver search for weaker users in the residual.},
   project = {/projects/rsse/}
+}
+
+@unpublished{alam2027thznoma,
+  title = {Geometry-Aware Learned Control for Fluid Reconfigurable Intelligent Surface-Assisted {THz} {NOMA} Without Post-Movement Re-Piloting},
+  author = {Alam, Syed Samiul and Tahi, Tahmid Zaman and Tang, Haolin and Wang, Wei and Song, Min and Zhao, Yanxiao},
+  booktitle = {IEEE {ICC} 2027},
+  note = {Under review at IEEE ICC 2027},
+  year = {2027},
+  status = {under_review},
+  summary = {When surface elements move, the channel changes. We use the new geometry to update the channel estimate and choose reflection phases without a second round of pilots.},
+  research = {/research/#fluid-ris-thz-noma}
+}
+
+@unpublished{alamrisbeamsecurity,
+  title = {Pilot-Shaping Attacks and Defenses for Deep-Learning-Based Secure {RIS} Beam Selection in Smart Cities},
+  author = {Alam, Syed Samiul and Tahi, Tahmid and Huang, Jun and Wang, Wei and Zhao, Yanxiao},
+  journal = {IEEE Transactions on Cognitive Communications and Networking ({TCCN})},
+  note = {Under review at IEEE TCCN},
+  status = {under_review},
+  summary = {A strong link to the intended receiver can still leak information. We study how to protect beam selection when a controller cannot trust all of its pilot measurements.},
+  research = {/research/#secure-ris-beam-selection}
 }
 
 @unpublished{tahi2026ddubrfilm,
@@ -14,6 +39,7 @@
   note = {Manuscript in preparation},
   year = {2026},
   status = {in_preparation},
+  summary = {The receiver tracks signal quality across bursts. When the estimate is uncertain, it makes smaller corrections to the features used to recognize modulation.},
   project = {/projects/dd-u-br-film/}
 }
 
@@ -24,10 +50,12 @@
   author = {Tahi, Tahmid Zaman and Saha, Sujay and Zaman, Mostafa and Zhao, Yanxiao and Abdelwahed, Sherif},
   booktitle = {2026 IEEE Transportation Electrification Conference \& Expo \& Electric Aircraft Technologies Symposium (ITEC+EATS)},
   year = {2026},
+  month = {June},
+  pages = {1--6},
   html = {https://ieeexplore.ieee.org/document/11593013},
   doi = {10.1109/ITECEATS66641.2026.11593013},
   project = {/projects/cv2x-systems/},
-  summary = {Unsupervised V2X monitoring with context-specific anomaly thresholds. In synthetic stress tests, slice-and-weather calibration improves detection over a single global threshold.},
+  summary = {We tested six models for detecting unusual network behavior in connected vehicles. In synthetic stress tests, thresholds tailored to network slice and weather caught more anomalies than a single global threshold.},
   status = {published},
   selected = {true}
 }
@@ -40,11 +68,12 @@
   booktitle = {The 35th International Conference on Computer Communications and Networks ({ICCCN} 2026)},
   year = {2026},
   month = {July},
+  pages = {1--7},
   address = {Honolulu, Hawaii, USA},
   html = {https://ieeexplore.ieee.org/document/11662608},
   doi = {10.1109/ICCCN69946.2026.11662608},
-  project = {/research/#ris-channel-estimation-and-phase-shifts},
-  summary = {Joint channel reconstruction and RIS phase prediction from measurements at 6\% of surface elements, evaluated for throughput and energy efficiency in RIS-assisted NOMA simulations.},
+  research = {/research/#ris-channel-estimation-and-phase-shifts},
+  summary = {Using measurements from 64 of 1,024 surface elements, we reconstruct the channel and predict phase shifts that improve sum rate and energy efficiency in RIS-assisted NOMA simulations.},
   status = {published},
   selected = {true}
 }
@@ -56,14 +85,16 @@
   author = {Tahi, Tahmid Zaman and Alam, Syed Samiul and Tang, Haolin and Zhao, Yanxiao and Huang, Jun and Song, Min},
   booktitle = {2026 IEEE Military Communications Conference ({MILCOM} 2026)},
   year = {2026},
-  note = {Accepted},
+  month = {October},
+  pages = {1--6},
+  doi = {10.1109/MILCOM67113.2026.11820186},
   arxiv = {2608.18395},
-  html = {https://arxiv.org/abs/2608.18395},
+  html = {https://ieeexplore.ieee.org/document/11820186/},
   pdf = {https://arxiv.org/pdf/2608.18395},
   project = {/projects/br-film/},
-  summary = {Bounded, gated channel-quality conditioning for modulation recognition. On RadioML 2016.10a, low-SNR accuracy increases from 37.12\% to 46.44\% relative to MCLDNN.},
+  summary = {BR-FiLM uses the signal-to-noise ratio to adjust features at three stages of a modulation classifier. On RadioML 2016.10a, it raised low-SNR accuracy from 37.12\% to 46.44\% when the true SNR was available.},
   keywords = {automatic modulation recognition, deep learning, feature-wise linear modulation, channel-quality conditioning, low SNR},
-  status = {accepted},
+  status = {published},
   selected = {true}
 }
 
@@ -77,6 +108,8 @@
   year = {2025},
   doi = {10.31875/2979-1081.2025.01.03},
   html = {https://www.zealpress.com/index.php/jaicde/article/view/692},
+  summary = {We use the MUSIC spatial spectrum to estimate direction and range, then study how the number and placement of active surface elements affect localization accuracy.},
+  project = {/projects/ris-localization/},
   status = {published},
   selected = {false}
 }
@@ -85,11 +118,13 @@
   abbr = {arXiv},
   title = {Resource Allocation in C-V2X: A Review},
   author = {Tahi, Tahmid Zaman},
-  journal = {arXiv preprint arXiv:2401.15756},
+  journal = {arXiv:2401.15756},
   year = {2024},
   arxiv = {2401.15756},
   html = {https://arxiv.org/abs/2401.15756},
   pdf = {https://arxiv.org/pdf/2401.15756},
+  summary = {I compare how LTE and 5G NR allocate radio resources for direct vehicle communication, both with network scheduling and when vehicles select resources autonomously.},
+  research = {/research/#sharing-sidelink-resources-in-lte-v2x-and-nr-v2x},
   status = {preprint},
   selected = {false}
 }
@@ -101,6 +136,8 @@
   institution = {Islamic University of Technology},
   year = {2021},
   html = {http://103.82.172.44:8080/xmlui/handle/123456789/1468},
+  summary = {We studied the throughput trade-off when a vehicle sends a packet and its redundancy in the same subframe instead of scheduling a later retransmission.},
+  research = {/research/#sending-harq-redundancy-within-the-original-subframe},
   status = {thesis},
   selected = {false}
 }

@@ -4,40 +4,30 @@ permalink: /publications/
 title: Publications
 nav: true
 nav_order: 2
+groups:
+  - { status: published, title: Journal and conference papers, label: Published }
+  - { status: accepted, title: Accepted papers, label: Accepted }
+  - { status: under_review, title: Manuscripts under review, label: Under review }
+  - { status: in_preparation, title: Manuscripts in preparation, label: In preparation }
+  - { status: preprint, title: Preprints, label: Preprints }
+  - { status: thesis, title: Thesis, label: Thesis }
 ---
 
-## Journal and conference papers
+{% for group in page.groups %}
+{% capture count %}{% bibliography_count --query @*[status={{group.status}}] %}{% endcapture %}
+{% if count == "0" %}{% continue %}{% endif %}
+{% assign anchor = group.title | slugify %}
+{% capture links %}{{ links }}<a href="#{{ anchor }}">{{ group.label }} ({{ count }})</a>{% endcapture %}
+{% capture sections %}
+{{ sections }}
 
+<h2 id="{{ anchor }}">{{ group.title }}</h2>
 <div class="publications">
-{% bibliography --query @*[status=published] %}
+{% bibliography --query @*[status={{group.status}}] --group_by none %}
 </div>
+{% endcapture %}
+{% endfor %}
 
-## Accepted papers
+<nav class="publication-index" aria-label="Publication sections">{{ links }}</nav>
 
-<div class="publications">
-{% bibliography --query @*[status=accepted] %}
-</div>
-
-## Manuscripts under review
-
-<div class="publications">
-{% bibliography --query @*[status=under_review] --group_by none %}
-</div>
-
-## Manuscripts in preparation
-
-<div class="publications">
-{% bibliography --query @*[status=in_preparation] --group_by none %}
-</div>
-
-## Preprints
-
-<div class="publications">
-{% bibliography --query @*[status=preprint] %}
-</div>
-
-## Thesis
-
-<div class="publications">
-{% bibliography --query @*[status=thesis] --group_by none %}
-</div>
+{{ sections }}

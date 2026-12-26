@@ -13,4 +13,4 @@ related_posts: false
 
 Our paper, “BR-FiLM: Bounded Residual Channel-Quality Conditioning for Automatic Modulation Recognition,” was accepted at the 2026 IEEE Military Communications Conference (MILCOM 2026).
 
-[Read the paper on arXiv](https://arxiv.org/abs/2608.18395).
+The paper is now available on [IEEE Xplore](https://ieeexplore.ieee.org/document/11820186/). The [arXiv preprint](https://arxiv.org/abs/2608.18395) is also available.

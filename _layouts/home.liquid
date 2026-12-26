@@ -43,9 +43,12 @@ layout: default
           >
         </dt>
         <dd>
-          When users transmit the same pilot, a strong signal can hide a weaker one. I developed RSSE to recover their 3D positions by searching the
-          residual after cancellation. It recovered the complete user set in 93.9% of 20,000 simulated scenes with synchronized users, versus 67.8%
-          for Group-FISTA. I’m now studying uplinks with independent user clocks and multipath.
+          When users transmit the same pilot, a strong signal can hide a weaker one. I developed
+          <a href="https://arxiv.org/abs/2612.36076">RSSE</a> to recover their 3D positions by searching the residual after cancellation. It recovered
+          the complete user set in 93.9% of 20,000 simulated scenes with synchronized users, versus 67.8% for Group-FISTA. I’m now studying uplinks
+          with independent user clocks and multipath. In related work, we study how to
+          <a href="{{ '/research/#fluid-ris-thz-noma' | relative_url }}">update a channel estimate when surface elements move</a> and how to
+          <a href="{{ '/research/#secure-ris-beam-selection' | relative_url }}">protect beam selection against unreliable pilots</a>.
         </dd>
       </div>
       <div>

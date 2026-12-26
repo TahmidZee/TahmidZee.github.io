@@ -6,9 +6,9 @@ importance: 1
 category: wireless-ai
 ---
 
-**MILCOM 2026 · Accepted August 7, 2026**
+**Published at IEEE MILCOM 2026**
 
-[Paper on arXiv](https://arxiv.org/abs/2608.18395) · [PDF](https://arxiv.org/pdf/2608.18395)
+[IEEE Xplore](https://ieeexplore.ieee.org/document/11820186/) · [arXiv](https://arxiv.org/abs/2608.18395) · [PDF](https://arxiv.org/pdf/2608.18395)
 
 ## Problem
 
@@ -43,7 +43,7 @@ The paper evaluates BR-FiLMNet on **RadioML 2016.10a**, including comparisons wi
 
 </div>
 
-These are the results reported in the [paper](https://arxiv.org/abs/2608.18395), not measurements from a deployed radio system. The low-SNR difference is **9.32 percentage points**. The evaluation also includes paired statistical testing.
+These are the results reported in the [paper](https://ieeexplore.ieee.org/document/11820186/), not measurements from a deployed radio system. The low-SNR difference is **9.32 percentage points**. The evaluation also includes paired statistical testing.
 
 ## Scope
 

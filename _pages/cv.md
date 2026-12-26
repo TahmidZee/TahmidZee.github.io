@@ -1,11 +1,11 @@
 ---
 layout: page
 permalink: /cv/
-title: Résumé
+title: CV
 nav: false
 sitemap: false
 search: false
 redirect: /assets/pdf/Tahmid_Zaman_Tahi_CV.pdf
 ---
 
-[Open or download my résumé (PDF)]({{ site.data.socials.cv_pdf | relative_url }}).
+[Open or download my CV (PDF)]({{ site.data.socials.cv_pdf | relative_url }}).

@@ -1,21 +1,23 @@
 ---
 layout: default
 ---
-{% assign resume_url = site.data.socials.cv_pdf | relative_url %}
+{% assign cv_url = site.data.socials.cv_pdf | relative_url %}
 <div class="portfolio-home">
   <section class="profile-intro" aria-labelledby="hero-title">
     <div>
       <h1 id="hero-title">Tahmid Zaman Tahi</h1>
-      <p class="profile-role">PhD researcher · Virginia Commonwealth University</p>
+      <p class="profile-role">PhD student in Electrical and Computer Engineering at Virginia Commonwealth University</p>
       <p>
-        I combine physics-guided machine learning with statistical signal processing to build wireless receivers that locate users and recognize
-        modulation from noisy signals. My PhD advisor is Dr. Yanxiao Zhao.
+        I study how a single base station can locate multiple transmitters in 3D when their signals overlap and their clocks are out of sync. I work
+        with Dr. Yanxiao Zhao on combining statistical signal processing and machine learning for wireless sensing and communications.
       </p>
-      <p class="availability">I’m seeking PhD research internships in wireless communications, sensing, and machine learning.</p>
+      <p class="availability">
+        <strong>I’m seeking a Summer 2027 research internship in wireless communications, sensing, or machine learning.</strong>
+      </p>
       <nav class="profile-links" aria-label="Contact and professional profiles">
         <a href="mailto:{{ site.data.socials.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</a>
-        <a href="{{ resume_url }}"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Résumé</a>
-        <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Scholar</a>
+        <a href="{{ cv_url }}"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> CV</a>
+        <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>
         <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
         <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}">LinkedIn</a>
       </nav>
@@ -23,6 +25,8 @@ layout: default
     <img
       class="profile-photo"
       src="{{ '/assets/img/tahmid-zaman-tahi.jpg' | relative_url }}"
+      srcset="{{ '/assets/img/tahmid-zaman-tahi-480.webp' | relative_url }} 480w, {{ '/assets/img/tahmid-zaman-tahi.jpg' | relative_url }} 1000w"
+      sizes="(max-width: 600px) 90px, 180px"
       alt="Tahmid Zaman Tahi"
       width="180"
       height="220"
@@ -35,53 +39,93 @@ layout: default
       <h2 id="research-heading">Research</h2>
       <a href="{{ '/research/' | relative_url }}">Research overview</a>
     </div>
-    <dl class="home-research-list">
+    <article class="study-feature">
       <div>
-        <dt>
-          <a href="{{ '/research/#learning-enabled-wireless-sensing-and-localization' | relative_url }}"
-            >Near-field localization &amp; intelligent surfaces</a
-          >
-        </dt>
-        <dd>
-          When users transmit the same pilot, a strong signal can hide a weaker one. I developed
-          <a href="https://arxiv.org/abs/2612.36076">RSSE</a> to recover their 3D positions by searching the residual after cancellation. It recovered
-          the complete user set in 93.9% of 20,000 simulated scenes with synchronized users, versus 67.8% for Group-FISTA. I’m now studying uplinks
-          with independent user clocks and multipath. In related work, we study how to
-          <a href="{{ '/research/#fluid-ris-thz-noma' | relative_url }}">update a channel estimate when surface elements move</a> and how to
-          <a href="{{ '/research/#secure-ris-beam-selection' | relative_url }}">protect beam selection against unreliable pilots</a>.
-        </dd>
+        <h3><a href="{{ '/projects/rsse/' | relative_url }}">Joint user detection and 3D localization under pilot collisions</a></h3>
+        <p class="study-status">RSSE · Under review at IEEE ICC 2027</p>
+        <p>
+          In a grant-free uplink, several devices can transmit the same pilot. A base station that detects two pilots could be hearing three users.
+        </p>
+        <p>
+          I developed Residual Source-Set Estimation (RSSE) to recover the user count, pilot assignments, and 3D positions from the combined signal.
+          RSSE uses near-field measurements from a reconfigurable intelligent surface (RIS) to find candidate positions. A Transformer counts users
+          per pilot and ranks the candidates. The receiver then checks which combination best explains the signal.
+        </p>
+        <p>
+          RSSE recovered the full user set in <strong>93.9%</strong> of 20,000 simulated scenes with up to three synchronized users, compared with
+          <strong>67.8%</strong> for Group-FISTA.
+        </p>
+        <a href="{{ '/projects/rsse/' | relative_url }}">Method and results</a> · <a href="https://arxiv.org/abs/2612.36076">arXiv</a> ·
+        <a href="https://arxiv.org/pdf/2612.36076">Paper (PDF)</a>
       </div>
-      <div>
-        <dt>
-          <a href="{{ '/research/#signal-processing-and-machine-learning-for-communications' | relative_url }}"
-            >Adaptive receivers &amp; modulation recognition</a
-          >
-        </dt>
-        <dd>
-          I design classifiers that use channel quality to interpret noisy I/Q samples. With the true signal-to-noise ratio (SNR) supplied, BR-FiLM
-          raised accuracy from 37.12% to 46.44% at SNRs of 0 dB and below on RadioML 2016.10a. My streaming receiver,
-          <a href="{{ '/research/#fig-dd-u-br-film-receiver' | relative_url }}">DD-U-BR-FiLM</a>, tracks SNR across bursts with a Kalman filter and
-          makes smaller corrections to the classifier’s features when the estimate is uncertain.
-        </dd>
-      </div>
-      <div>
-        <dt><a href="{{ '/research/#trustworthy-connected-systems' | relative_url }}">Vehicular communications &amp; reliability</a></dt>
-        <dd>
-          I study how vehicles share radio resources and how to detect abnormal network behavior. In our ITEC study, calibrating anomaly thresholds by
-          network slice and weather detected roughly two to four times as many anomalies in synthetic stress tests at a 1% false-positive rate.
-        </dd>
-      </div>
-    </dl>
+      <figure class="recovery-chart" aria-labelledby="recovery-title">
+        <figcaption id="recovery-title">Complete user-set recovery</figcaption>
+        <p>Every user counted, matched to the correct pilot, and located within the study’s tolerances.</p>
+        <dl>
+          <div>
+            <dt>Group-FISTA</dt>
+            <dd>67.8%</dd>
+            <dd class="recovery-track" aria-hidden="true"><span style="width: 67.8%"></span></dd>
+          </div>
+          <div>
+            <dt>Physics-only RSSE</dt>
+            <dd>73.3%</dd>
+            <dd class="recovery-track" aria-hidden="true"><span style="width: 73.3%"></span></dd>
+          </div>
+          <div>
+            <dt>Same receiver with learned user count</dt>
+            <dd>92.2%</dd>
+            <dd class="recovery-track" aria-hidden="true"><span style="width: 92.2%"></span></dd>
+          </div>
+          <div>
+            <dt>Full RSSE</dt>
+            <dd>93.9%</dd>
+            <dd class="recovery-track" aria-hidden="true"><span style="width: 93.9%"></span></dd>
+          </div>
+        </dl>
+        <p>Most of the gain over the physics-only receiver came from learning how many users were active.</p>
+      </figure>
+    </article>
+    <article class="study-summary">
+      <h3>
+        <a href="{{ '/projects/asynchronous-ris-localization/' | relative_url }}">Locating unsynchronized users in 3D with one base station</a>
+      </h3>
+      <p class="study-status">Joint localization and synchronization · Ongoing PhD research</p>
+      <p>
+        With independent clocks, a late arrival can mean a longer path or a later transmission. The receiver must also determine which paths belong to
+        each user when their pilots overlap.
+      </p>
+      <p>
+        I’m developing a receiver that jointly estimates each user’s 3D position, timing offset, and carrier frequency offset from direct and
+        RIS-reflected signals. I built a waveform simulator and am adding indoor ray tracing with NVIDIA Sionna RT to test when the RIS helps under
+        multipath and blockage.
+      </p>
+      <a href="{{ '/projects/asynchronous-ris-localization/' | relative_url }}">How the receiver uses reflected paths</a>
+    </article>
+    <article class="study-summary">
+      <h3><a href="{{ '/projects/br-film/' | relative_url }}">Modulation recognition at low SNR</a></h3>
+      <p class="study-status">BR-FiLM · Published at IEEE MILCOM 2026</p>
+      <p>
+        BR-FiLM uses channel quality to adjust how a classifier interprets a short radio burst. On RadioML 2016.10a at signal-to-noise ratios (SNRs)
+        of 0 dB and below, accuracy was 37.12% for the baseline, 37.94% when we estimated channel quality from the burst, and 46.44% when we supplied
+        the true SNR.
+      </p>
+      <a href="{{ '/projects/br-film/' | relative_url }}">Compare the three conditions</a> ·
+      <a href="https://ieeexplore.ieee.org/document/11820186/">IEEE Xplore</a>
+    </article>
+    <p class="project-index-link">
+      <a href="{{ '/publications/' | relative_url }}">All publications</a> · <a href="{{ '/projects/' | relative_url }}">Project archive</a>
+    </p>
   </section>
 
   <section class="home-section" aria-labelledby="news-heading">
     <div class="section-heading">
-      <h2 id="news-heading">News &amp; Updates</h2>
+      <h2 id="news-heading">News</h2>
       <a href="{{ '/news/' | relative_url }}">All updates</a>
     </div>
     {% assign news_items = site.news | where_exp: 'item', 'item.homepage != false' | sort: 'date' | reverse %}
     <ul class="news-list">
-      {% for item in news_items limit: 4 %}
+      {% for item in news_items limit: 3 %}
         <li>
           <time datetime="{{ item.date | date: '%Y-%m' }}">{{ item.date | date: '%b %Y' }}</time>
           <span>
@@ -96,117 +140,13 @@ layout: default
     </ul>
   </section>
 
-  <section class="home-section selected-work" aria-labelledby="publications-heading">
-    <div class="section-heading">
-      <h2 id="publications-heading">Selected Publications</h2>
-      <a href="{{ '/publications/' | relative_url }}">All publications</a>
-    </div>
-    <div class="publications">{% bibliography --query @*[selected=true] --group_by none %}</div>
-    <p class="project-index-link">
-      Additional implementations and earlier work are on the <a href="{{ '/projects/' | relative_url }}">Projects page</a>.
-    </p>
-  </section>
-
-  <section class="home-section" aria-labelledby="skills-heading">
-    <h2 id="skills-heading">Technical Skills</h2>
-    <dl class="expertise-list">
-      <div>
-        <dt>Wireless &amp; physical layer</dt>
-        <dd>
-          5G/6G, OFDM, MIMO, antenna arrays, beamforming, RIS/IRS, NOMA/SIC, modulation and detection, channel modeling, CSI estimation, fading, link
-          budgets, and BER/SINR analysis.
-        </dd>
-      </div>
-      <div>
-        <dt>Signal processing &amp; sensing</dt>
-        <dd>
-          Array processing, covariance estimation, MUSIC and MVDR, 3D near-field localization, spectrum sensing, complex I/Q processing, modulation
-          recognition, Kalman filtering, and timing and carrier-frequency offset estimation for asynchronous links.
-        </dd>
-      </div>
-      <div>
-        <dt>Machine learning</dt>
-        <dd>Deep learning, transformers, deep reinforcement learning, PyTorch, TensorFlow/Keras, and scikit-learn.</dd>
-      </div>
-      <div>
-        <dt>Simulation &amp; RF tools</dt>
-        <dd>NVIDIA Sionna, Sionna RT, Simulink, OpenAI Gym, and USRP software-defined radios.</dd>
-      </div>
-      <div>
-        <dt>Programming &amp; data analysis</dt>
-        <dd>Python, MATLAB, C, NumPy, SciPy, and Bash.</dd>
-      </div>
-      <div>
-        <dt>Research computing</dt>
-        <dd>Linux, Git, Slurm, Ray, Optuna, CUDA, and GPU profiling.</dd>
-      </div>
-      <div>
-        <dt>Networking &amp; systems</dt>
-        <dd>V2X (C-V2X and NR-V2X), radio resource management, HARQ, network planning, IoT monitoring, Arduino, and ThingSpeak.</dd>
-      </div>
-    </dl>
-  </section>
-
-  <section class="home-section" aria-labelledby="background-heading">
-    <h2 id="background-heading">Education &amp; Experience</h2>
-    <ul class="background-list">
-      <li>
-        <span>2025–present</span>
-        <div>
-          <strong>PhD, Electrical Engineering</strong> · Virginia Commonwealth University<br>
-          Graduate Research Assistant in Electrical and Computer Engineering. Expected graduation: December 2028.
-        </div>
-      </li>
-      <li>
-        <span>2023–2024</span>
-        <div>
-          <strong>MS, Electrical Engineering</strong> · The George Washington University<br>
-          As a Graduate Teaching Assistant, I led recitations for Circuits, Signals, and Systems and supported courses including Digital Signal
-          Processing, working with about 60 students per semester.
-        </div>
-      </li>
-      <li>
-        <span>2021–2022</span>
-        <div>
-          <strong>Engineer, Network Infrastructure</strong> · ADN Telecom Limited<br>
-          I prepared RF link budgets, evaluated SNR for enterprise links, and co-led deployment and acceptance testing of a power monitoring system at
-          41 universities in Bangladesh.
-        </div>
-      </li>
-      <li>
-        <span>2017–2021</span>
-        <div>
-          <strong>BSc, Electrical and Electronic Engineering</strong> · Islamic University of Technology<br>
-          Undergraduate thesis on C-V2X sidelink retransmission.
-        </div>
-      </li>
-    </ul>
-  </section>
-
-  <section class="home-section" aria-labelledby="service-heading">
-    <h2 id="service-heading">Service &amp; Honors</h2>
-    <ul class="background-list">
-      <li>
-        <span>2026</span>
-        <div>Reviewer for IEEE MILCOM and IEEE AIoT.</div>
-      </li>
-      <li>
-        <span>2023</span>
-        <div>Graduate Fellowship Award, The George Washington University.</div>
-      </li>
-    </ul>
-  </section>
-
-  <section class="home-section personal-note" aria-labelledby="notes-heading">
-    <h2 id="notes-heading"><a href="{{ '/notes/' | relative_url }}">Field Notes</a></h2>
-    <p>Writing about research, travel, and life outside the lab.</p>
-  </section>
-
   <section class="home-section contact-section" aria-labelledby="contact-heading">
-    <h2 id="contact-heading">Start a conversation</h2>
+    <h2 id="contact-heading">Contact</h2>
     <p>
-      For research collaborations or internship opportunities, reach me at
-      <a href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a>.
+      For research collaborations and internships, email <a href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a>.
+    </p>
+    <p class="study-status">
+      Reviewer for IEEE Communications Letters, IEEE MILCOM, and IEEE AIoT · <a href="{{ '/notes/' | relative_url }}">Field Notes</a>
     </p>
   </section>
 </div>

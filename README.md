@@ -9,9 +9,18 @@ This repository contains the source for [tahmidzee.github.io](https://tahmidzee.
 - `_projects/` — selected research project pages
 - `_news/` — dated announcements shown on the home page
 - `_posts/` — research notes and writing beyond research
-- `_layouts/home.liquid` — research summaries, technical skills, experience, and service
-- `assets/pdf/Tahmid_Zaman_Tahi_CV.pdf` — supplied résumé linked from the header, homepage, and `/cv/`
-- `assets/rendercv/rendercv_output/Tahmid_Zaman_Tahi_CV.pdf` — legacy public URL. Keep this copy identical to the supplied résumé. The older `_data/cv.yml` is not the source for the supplied PDF; running the RenderCV workflow can replace the legacy copy.
+- `_layouts/home.liquid` — introduction, research highlights, news, service, and contact
+
+## Updating the CV
+
+Export the final CV from Overleaf and replace `assets/pdf/Tahmid_Zaman_Tahi_CV.pdf`. Check the contact details before publishing. The header, homepage, and `/cv/` link to this file. Keep the legacy URL working for existing links.
+
+```bash
+cp assets/pdf/Tahmid_Zaman_Tahi_CV.pdf assets/rendercv/rendercv_output/Tahmid_Zaman_Tahi_CV.pdf
+cmp assets/pdf/Tahmid_Zaman_Tahi_CV.pdf assets/rendercv/rendercv_output/Tahmid_Zaman_Tahi_CV.pdf
+```
+
+Commit both files together. The read-only check in `.github/workflows/render-cv.yml` compares them. The older `_data/cv.yml` is retained for theme compatibility and no longer generates either download.
 
 ## Local preview
 

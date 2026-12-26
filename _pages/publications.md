@@ -2,6 +2,7 @@
 layout: page
 permalink: /publications/
 title: Publications
+description: Papers, preprints, and manuscripts on wireless localization, intelligent surfaces, modulation recognition, and vehicle networks.
 nav: true
 nav_order: 2
 groups:

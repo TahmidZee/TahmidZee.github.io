@@ -2,7 +2,8 @@
 layout: default
 permalink: /notes/
 title: Field Notes
-nav: true
+description: Notes on wireless research, travel, and life outside the lab.
+nav: false
 nav_order: 4
 pagination:
   enabled: true

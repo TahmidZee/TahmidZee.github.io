@@ -10,9 +10,9 @@ category: wireless-ai
 
 ## Problem and approach
 
-This implementation studies source localization in reconfigurable intelligent surface (RIS) systems. It combines a neural covariance estimator with a model-based spatial search, rather than predicting source coordinates directly.
+In this earlier project, I combined a neural covariance estimator with a minimum variance distortionless response (MVDR) search to locate transmitters using a reconfigurable intelligent surface (RIS). My later [RSSE study]({{ '/projects/rsse/' | relative_url }}) uses a different receiver to resolve pilot collisions.
 
-A key design choice is to estimate source locations **without being given the number of sources**. This is the meaning of “K-free” in the implementation.
+The receiver estimates the number of sources from peaks in the spatial spectrum.
 
 ## Pipeline
 
@@ -30,7 +30,7 @@ The neural model predicts covariance structure. MVDR then uses the array model t
 
 ## Implementation and evaluation
 
-The MVDR repository includes simulation data generation, staged training, hyperparameter search, and evaluation of angle and range estimates under changing source and signal conditions.
+The [CPU examples](https://github.com/TahmidZee/ris-localization-mvdr#try-it-on-a-cpu) compare two ways to compute the MVDR spectrum and generate 16 synthetic scenes. You can run both without a trained model.
 
 The experiments focus on how measurement noise, covariance estimation, and source geometry affect the spatial spectrum and the recovered locations.
 

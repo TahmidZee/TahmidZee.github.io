@@ -1,29 +1,23 @@
 featured_projects:
   - eyebrow: IEEE ICC 2027 · Under review
-    title: Collision-Aware Near-Field Localization (RSSE)
-    description: Counts and locates users in 3D from overlapping pilot signals by combining residual search, learned user counting, and waveform consistency.
-    tags: [Grant-free access, Pilot collisions, Near-field RIS]
+    title: Collision-Aware Near-Field RIS Localization (RSSE)
+    description: RSSE jointly estimates the number of active users, their pilot assignments, and their 3D positions from overlapping transmissions, even when several users share a pilot.
+    tags: [Grant-free access, Pilot collisions, Near-field localization]
     url: /projects/rsse/
 
   - eyebrow: Ongoing PhD research
-    title: Asynchronous Near-Field RIS Localization
-    description: Estimates 3D user positions, timing offsets, and carrier-frequency offsets from asynchronous uplinks in multipath.
-    tags: [Waveform modeling, Synchronization, Coded RIS measurements]
+    title: Asynchronous Near-Field Localization in Grant-Free Networks
+    description: I’m developing a receiver that uses one base station and an RIS to jointly estimate each user’s 3D position, timing offset, and carrier frequency offset in multipath.
+    tags: [Multi-user localization, Synchronization, Indoor ray tracing]
     url: /projects/asynchronous-ris-localization/
-
-  - eyebrow: Manuscript in preparation
-    title: Blind Streaming Modulation Recognition (DD-U-BR-FiLM)
-    description: Tracks channel quality across bursts and scales feature adjustments by how certain the receiver is of its SNR estimate.
-    tags: [Modulation recognition, Kalman filtering, Uncertainty-aware conditioning]
-    url: /projects/dd-u-br-film/
 
   - eyebrow: IEEE MILCOM 2026 · Published
     title: BR-FiLM
-    description: Channel-quality conditioning for modulation recognition, with bounded residual updates that preserve the I/Q feature path.
+    description: How modulation recognition changes when a classifier receives the true SNR or estimates channel quality from the burst.
     tags: [Modulation recognition, FiLM, MCLDNN, RadioML 2016.10a]
     url: /projects/br-film/
 
-  - eyebrow: Research implementation
+  - eyebrow: Earlier research implementation
     title: Hybrid RIS Localization
     description: Learned covariance estimation and MVDR spectra for source localization without knowing the source count in advance.
     tags: [Antenna arrays, Covariance estimation, MVDR, Near-field localization]

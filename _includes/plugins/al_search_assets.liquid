@@ -15,6 +15,33 @@
     let searchPromise;
     let searchReady = false;
 
+    // Use the rendered bibliography so names and review statuses have a single source.
+    const addPapers = async () => {
+      const menu = document.querySelector('ninja-keys');
+      if (!menu || !Array.isArray(menu.data)) return;
+      const publications = "{{ '/publications/' | relative_url }}";
+      let source = document;
+      if (window.location.pathname !== publications) {
+        const response = await fetch(publications);
+        if (!response.ok) return;
+        source = new DOMParser().parseFromString(await response.text(), 'text/html');
+      }
+      const papers = Array.from(source.querySelectorAll('article.paper-entry[id]'), (paper) => {
+        const text = (selector) => paper.querySelector(selector)?.textContent.trim().replace(/\s+/g, ' ') || '';
+        const destination = publications + '#' + encodeURIComponent(paper.id);
+        const citation = [text('.title'), text('.periodical')].filter(Boolean).join(' · ');
+        const abbr = paper.dataset.abbr;
+        return {
+          id: 'paper-' + paper.id,
+          title: abbr && !citation.includes(abbr) ? abbr + ' · ' + citation : citation,
+          description: text('.paper-summary'),
+          section: 'Publications',
+          handler: () => window.location.assign(destination),
+        };
+      });
+      menu.data = [...menu.data, ...papers];
+    };
+
     const installSearchAssets = () => {
       if (searchPromise) return searchPromise;
 
@@ -49,6 +76,8 @@
           await customElements.whenDefined('ninja-keys');
         }
 
+        // Keep the existing menu usable if the publications page is slow or offline.
+        addPapers().catch(() => {});
         searchReady = true;
         template.remove();
       })();

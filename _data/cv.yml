@@ -60,7 +60,7 @@ cv:
         releaseDate: 2026
         url: https://epapers2.org/itec2026/ESR/session_view.php?print=1&session_id=31
 
-      - title: Deep Learning-Enabled Energy-Efficient Joint CSI Estimation and Phase Shift Prediction in Large-Scale RIS-Assisted NOMA Systems (Accepted at ICCCN 2026)
+      - title: Deep Learning-Enabled Energy-Efficient Joint CSI Estimation and Phase Shift Prediction in Large-Scale RIS-Assisted NOMA Systems
         authors:
           - Syed Samiul Alam
           - Yanxiao Zhao
@@ -69,11 +69,11 @@ cv:
           - Wei Wang
           - Nibir K. Dhar
           - Min Song
-        publisher: The 35th International Conference on Computer Communications and Networks (ICCCN 2026) - accepted for presentation
+        publisher: The 35th International Conference on Computer Communications and Networks (ICCCN 2026)
         releaseDate: 2026-07
-        url: https://www.icccn.org/
+        url: https://ieeexplore.ieee.org/document/11662608
 
-      - title: "BR-FiLM: Bounded Residual Channel-Quality Conditioning for Automatic Modulation Recognition (Manuscript under review at MILCOM 2026)"
+      - title: "BR-FiLM: Bounded Residual Channel-Quality Conditioning for Automatic Modulation Recognition"
         authors:
           - Tahmid Zaman Tahi
           - Syed Samiul Alam
@@ -81,7 +81,8 @@ cv:
           - Yanxiao Zhao
           - Jun Huang
           - Min Song
-        publisher: Manuscript under review at the 2026 IEEE Military Communications Conference (MILCOM)
+        publisher: IEEE Military Communications Conference (MILCOM)
+        url: https://ieeexplore.ieee.org/document/11820186/
         releaseDate: 2026
 
       - title: Enhancing IRS Localization via Deep Learning-Based AOA and Distance Estimation

@@ -3,7 +3,7 @@
 {% assign paper_url = entry.html %}
 {% if paper_url == blank and entry.doi %}{% assign paper_url = entry.doi | prepend: 'https://doi.org/' %}{% endif %}
 {% if paper_url == blank and entry.arxiv %}{% assign paper_url = entry.arxiv | prepend: 'https://arxiv.org/abs/' %}{% endif %}
-<article class="paper-entry" id="{{ entry.key }}">
+<article class="paper-entry" id="{{ entry.key }}" data-abbr="{{ entry.abbr | escape }}">
   {% if entry.preview -%}
     <img class="paper-preview" src="{{ entry.preview | relative_url }}" alt="{{ entry.preview_alt | default: entry.title | escape }}" loading="lazy">
   {%- endif %}

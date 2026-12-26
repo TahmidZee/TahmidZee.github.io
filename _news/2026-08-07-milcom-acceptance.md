@@ -8,6 +8,7 @@ kind: Acceptance
 icon: fa-solid fa-circle-check
 summary: Channel-quality conditioning for robust automatic modulation recognition across challenging signal conditions.
 inline: false
+homepage: false
 related_posts: false
 ---
 

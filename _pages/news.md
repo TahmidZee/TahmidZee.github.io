@@ -2,6 +2,7 @@
 layout: page
 title: News & Updates
 permalink: /news/
+description: Research updates, conference presentations, and milestones from my PhD at VCU.
 nav: false
 ---
 

@@ -1,4 +1,5 @@
 @unpublished{tahi2027rsse,
+  abbr = {RSSE},
   title = {Collision-Aware Grant-Free Near-Field Localization with Reconfigurable Intelligent Surfaces},
   author = {Tahi, Tahmid Zaman and Alam, Syed Samiul and Tang, Haolin and Luo, Changqing and Wang, Wei and Zhao, Yanxiao},
   booktitle = {IEEE {ICC} 2027},
@@ -8,7 +9,7 @@
   arxiv = {2612.36076},
   html = {https://arxiv.org/abs/2612.36076},
   pdf = {https://arxiv.org/pdf/2612.36076},
-  summary = {RSSE counts and locates users who share a pilot. Subtracting a strong user's estimated signal lets the receiver search for weaker users in the residual.},
+  summary = {RSSE jointly estimates the number of users, their pilots, and their 3D positions from overlapping transmissions. It recovered the complete user set in 93.9\% of 20,000 simulated scenes with up to three synchronized users, compared with 67.8\% for Group-FISTA.},
   project = {/projects/rsse/}
 }
 
@@ -34,12 +35,13 @@
 }
 
 @unpublished{tahi2026ddubrfilm,
+  abbr = {DD-U-BR-FiLM},
   title = {Blind Uncertainty-Aware Bounded Residual Feature-Wise Linear Modulation for Streaming Dynamic Automatic Modulation Classification},
   author = {Tahi, Tahmid Zaman and Alam, Syed Samiul and Tang, Haolin and Zhao, Yanxiao and Huang, Jun and Song, Min},
   note = {Manuscript in preparation},
   year = {2026},
   status = {in_preparation},
-  summary = {The receiver tracks signal quality across bursts. When the estimate is uncertain, it makes smaller corrections to the features used to recognize modulation.},
+  summary = {Can tracking channel quality across bursts help a receiver classify modulation without access to the true SNR?},
   project = {/projects/dd-u-br-film/}
 }
 
@@ -92,7 +94,7 @@
   html = {https://ieeexplore.ieee.org/document/11820186/},
   pdf = {https://arxiv.org/pdf/2608.18395},
   project = {/projects/br-film/},
-  summary = {BR-FiLM uses the signal-to-noise ratio to adjust features at three stages of a modulation classifier. On RadioML 2016.10a, it raised low-SNR accuracy from 37.12\% to 46.44\% when the true SNR was available.},
+  summary = {BR-FiLM uses the signal-to-noise ratio to adjust features at three stages of a modulation classifier. At low SNR on RadioML 2016.10a, accuracy was 37.12\% for the baseline, 37.94\% with estimated quality, and 46.44\% with true SNR.},
   keywords = {automatic modulation recognition, deep learning, feature-wise linear modulation, channel-quality conditioning, low SNR},
   status = {published},
   selected = {true}

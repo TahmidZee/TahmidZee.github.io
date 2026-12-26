@@ -1,58 +1,26 @@
-name: Render a CV
+name: Check CV downloads
 on:
   push:
-    branches:
-      - main
-      - master
     paths:
-      - "_data/cv.yml"
-      - "requirements.txt"
+      - "assets/pdf/Tahmid_Zaman_Tahi_CV.pdf"
+      - "assets/rendercv/rendercv_output/Tahmid_Zaman_Tahi_CV.pdf"
+      - ".github/workflows/render-cv.yml"
+  pull_request:
+    paths:
+      - "assets/pdf/Tahmid_Zaman_Tahi_CV.pdf"
+      - "assets/rendercv/rendercv_output/Tahmid_Zaman_Tahi_CV.pdf"
       - ".github/workflows/render-cv.yml"
   workflow_call:
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
-  rendercv:
-    name: RenderCV
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install RenderCV
+      - name: Verify both URLs serve the same PDF
         run: |
-          pip install -r requirements.txt
-      - name: RenderCV
-        run: |
-          cv_file=$(find _data  -maxdepth 1 -type f \( -name "cv.yaml" -o -name "cv.yml" \))
-          if [ -z "$cv_file" ]; then
-            echo "No cv.yml file found!"
-            exit 1
-          fi
-          mkdir -p assets/rendercv/rendercv_output
-          rendercv render "$cv_file" \
-            --pdf-path "assets/rendercv/rendercv_output/Tahmid_Zaman_Tahi_CV.pdf" \
-            --latex-path "assets/rendercv/rendercv_output/Tahmid_Zaman_Tahi_CV.tex" \
-            --dont-generate-markdown \
-            --dont-generate-html \
-            --dont-generate-png
-          rm -f assets/rendercv/rendercv_output/*.tex
-          rm -rf rendercv_output
-      - name: Upload rendercv_output as an artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: RenderCV Output
-          path: assets/rendercv/rendercv_output
-      - name: Push the changes
-        run: |
-          git config --global user.name "${{ github.actor }}"
-          git config --global user.email "${{ github.actor }}@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "The generated CV is already up to date."
-          else
-            git commit -m "chore: render the latest CV"
-            git push
-          fi
+          cv=assets/pdf/Tahmid_Zaman_Tahi_CV.pdf
+          test "$(head -c 5 "$cv")" = '%PDF-'
+          cmp "$cv" assets/rendercv/rendercv_output/Tahmid_Zaman_Tahi_CV.pdf
